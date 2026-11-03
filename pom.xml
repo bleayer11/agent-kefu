@@ -5,10 +5,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>agent-cs</artifactId>
+    <artifactId>agent-kefu</artifactId>
     <version>1.0.0</version>
     <packaging>war</packaging>
-    <name>agent-cs</name>
+    <name>agent-kefu</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -59,7 +59,7 @@
     </dependencies>
 
     <build>
-        <finalName>agent-cs</finalName>
+        <finalName>agent-kefu</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

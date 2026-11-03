@@ -14,7 +14,7 @@ import java.io.IOException;
 
 /**
  * 聊天页。
- * urlPatterns 里写 "" 表示应用根路径，直接访问 http://localhost:8080/agent-cs/ 也能进来。
+ * urlPatterns 里写 "" 表示应用根路径，直接访问 http://localhost:8080/agent-kefu/ 也能进来。
  */
 @WebServlet(urlPatterns = {"/chat", ""})
 public class ChatPageServlet extends HttpServlet {
