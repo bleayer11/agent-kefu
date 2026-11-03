@@ -45,7 +45,7 @@ JavaEE 期末大作业（选题 15A：Agent 智能客服 Web 系统）。整套�
 
 | 组件 | 版本要求 | 说明 |
 | --- | --- | --- |
-| JDK | 8 及以上（8 / 11 / 17 / 21 / 25 都测过） | `pom.xml` 里 `<maven.compiler.release>8</maven.compiler.release>`，高版本 JDK 也能编 |
+| JDK | 8 及以上 | `pom.xml` 里 `<maven.compiler.release>8</maven.compiler.release>`，编出来是 Java 8 字节码；本项目在 JDK 25 上构建并运行验证过 |
 | Maven | 3.6+ | 只用来打包，不需要装到系统路径，能跑 `mvn` 就行 |
 | MySQL | 8.0（5.7 亦可） | 库表由程序自动创建，只要账号有建库权限 |
 | Tomcat | **9.0.x** | ⚠️ 必须 9。Tomcat 10 / 11 把包名换成了 `jakarta.servlet`，本项目会直接 404 |
