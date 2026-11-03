@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.java text
+*.jsp text
+*.xml text
+*.properties text
+*.sql text
+*.md text
+*.css text
+*.js text
+*.jar binary
+*.war binary
+*.png binary
