@@ -24,7 +24,7 @@ JavaEE 期末大作业（选题 15A：Agent 智能客服 Web 系统）。整套�
 | --- | --- | --- |
 | 容器 | Tomcat 9（javax.servlet 4.0） | **注意：不能用 Tomcat 10+**，那边包名换成 `jakarta.servlet`，本项目会直接 404 |
 | 视图 | JSP + JSTL + 原生 CSS | JSP 只做展示，业务逻辑一律不进 JSP 脚本片段 |
-| 控制 | Servlet 3.0 注解 | `@WebServlet` / `@WebFilter` / `@WebListener`，没有 `web.xml` |
+| 控制 | Servlet 3.0 注解 | `@WebServlet` / `@WebFilter` / `@WebListener`；`web.xml` 只留了一段 JSP 编码配置 |
 | 数据 | JDBC + PreparedStatement 手写 DAO | 事务自己 `setAutoCommit(false)`，没有 ORM |
 | 连接池 | Druid | 在 `AppInitListener` 里手工初始化 |
 | JSON | Jackson | 前后端交互统一 `{code,msg,data}` |
@@ -174,7 +174,8 @@ agent-cs/
 | 知识点 | 在哪里体现 |
 | --- | --- |
 | Servlet 生命周期 | 各 `HttpServlet` 的 `init/doGet/doPost/destroy` |
-| 注解式配置 | `@WebServlet`、`@WebFilter`、`@WebListener`、`@MultipartConfig`，无 web.xml |
+| 注解式配置 | `@WebServlet`、`@WebFilter`、`@WebListener`、`@MultipartConfig`，Servlet/Filter/Listener 全不用 web.xml |
+| JSP 配置 | `WEB-INF/web.xml` 里只有 `jsp-config`：统一源文件编码 + 去指令空行 |
 | Filter 链 | `EncodingFilter`（设编码、必须先于取参数）+ `AuthFilter`（登录与权限） |
 | Listener | `AppInitListener` 在 `contextInitialized` 里建连接池、建表、灌数据 |
 | Session 管理 | 登录后 `changeSessionId()` 防会话固定攻击，`invalidate()` 退出 |
@@ -244,3 +245,4 @@ A：`tickets / sessions`，四舍五入到一位小数。分子是工单数，�
 4. **建表脚本执行了但表不存在**：脚本里注释行和 `CREATE TABLE` 粘在一起被当成注释整段跳过，必须先剥注释再按分号切（`Db.runSqlScript` 里有注释说明）。
 5. **表单重复提交**：POST 处理完一律 `sendRedirect`，不要直接 `forward` 到结果页。
 6. **连接泄漏**：`Connection`、`PreparedStatement`、`ResultSet` 全部 try-with-resources。
+7. **只有导航栏中文乱码、正文正常**（本项目真踩过）：`header.jsp` / `footer.jsp` 是被 `<%@ include %>` 静态包含的**片段**，Tomcat 对片段单独判定编码，没有自己的 `pageEncoding` 就按 ISO-8859-1 读，于是「智选商城」变成「æ™ºé€‰å•†åŸŽ」。修法：片段首行自己也写 `<%@ page pageEncoding="UTF-8" %>`（值相同，Jasper 允许重复声明）。`web.xml` 里的 `jsp-property-group` 是按主页面 URL 匹配的，管不到被包含的片段，别指望它。

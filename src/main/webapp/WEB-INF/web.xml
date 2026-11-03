@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  本项目不用 web.xml 注册 Servlet / Filter / Listener（全部走注解），
+  这里只做一件注解做不到的事：统一 JSP 的源文件编码。
+
+  这里的 jsp-property-group 把 *.jsp / *.jspf 的默认源文件编码定成 UTF-8，
+  并打开 trim-directive-whitespaces（去掉指令行留下的空行）。
+
+  注意一个容易踩的坑：静态包含（<%@ include file="common/header.jsp" %>）时，
+  Tomcat 会对「被包含的文件」单独判定编码，url-pattern 是按主页面匹配的，
+  所以 WEB-INF 下被包含的片段仍按 ISO-8859-1 读 —— 表现就是导航栏中文变成
+  「æ™ºé€‰å•†åŸŽ」，而主页面正文正常。
+  因此 header.jsp / footer.jsp 里必须自己再写一行 <%@ page pageEncoding="UTF-8" %>，
+  这行不能省。下面的配置只是兜底。
+-->
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>agent-cs</display-name>
+
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+            <!-- 去掉指令行留下的空行，页面源码更干净 -->
+            <trim-directive-whitespaces>true</trim-directive-whitespaces>
+        </jsp-property-group>
+    </jsp-config>
+
+</web-app>
