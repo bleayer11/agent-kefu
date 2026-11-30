@@ -1,0 +1,11 @@
+# 复制本文件为 db.properties 并按你的环境修改（唯一必改项：db.password）
+db.url=jdbc:mysql://localhost:3306/agent_kefu?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+db.username=root
+db.password=改成你的MySQL密码
+db.autoInit=true
+db.poolSize=10
+
+llm.enabled=false
+llm.baseUrl=https://api.deepseek.com/v1
+llm.apiKey=
+llm.model=deepseek-chat
